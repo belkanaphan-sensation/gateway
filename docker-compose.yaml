@@ -1,0 +1,14 @@
+networks:
+  sensation-network:
+    name: sensation-network
+    external: true
+
+services:
+  gateway:
+    build: .
+    container_name: gateway
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    networks:
+      - sensation-network
